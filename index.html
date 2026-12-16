@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Joyeux Anniversaire Sandra — Ma Pineco Chérie !</title>
+  <style>
+    :root {
+      --bg-paper: #F5F2EB;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --bauhaus-red: #E03C31;
+      --bauhaus-yellow: #F3B700;
+      --bauhaus-blue: #1D4E89;
+      --urban-teal: #00A896;
+      --urban-pink: #FF3366;
+      --border: 3px solid #111111;
+      --shadow: 5px 5px 0px #111111;
+      --shadow-sm: 3px 3px 0px #111111;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px; /* Evita lo zoom automatico su iPhone */
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 78, 137, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px, 36px 36px;
+      color: var(--ink);
+      line-height: 1.5;
+      padding-top: calc(var(--safe-top) + 76px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
+      overflow-x: hidden;
+    }
+
+    /* TOP RPG GESTIONALE BAR (STICKY IPHONE) */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: calc(var(--safe-top) + 6px) 12px 8px;
+      border-bottom: 3px solid var(--bauhaus-yellow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #222222;
+      border: 2px solid #FFFFFF;
+      padding: 3px 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hud-stat.javel { border-color: var(--urban-teal); color: #7FFFD4; }
+    .hud-stat.gloire { border-color: var(--bauhaus-yellow); color: var(--bauhaus-yellow); }
+    .hud-stat.leo { border-color: var(--urban-pink); color: #FF99B4; }
+
+    .btn-mini {
+      background: var(--urban-teal);
+      color: var(--ink);
+      border: 2px solid #FFFFFF;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    .btn-mini:active { transform: scale(0.94); }
+
+    .rank-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--bauhaus-yellow);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BAUHAUS & URBAN CARDS */
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      background: var(--bauhaus-yellow);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .tag.red { background: var(--bauhaus-red); color: #FFF; }
+    .tag.blue { background: var(--bauhaus-blue); color: #FFF; }
+    .tag.teal { background: var(--urban-teal); color: var(--ink); }
+
+    /* HERO DEDICA */
+    .hero-box {
+      background: var(--bauhaus-yellow);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bauhaus-shapes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shape-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bauhaus-red);
+      border: 2.5px solid var(--ink);
+    }
+
+    .shape-square {
+      width: 24px;
+      height: 24px;
+      background: var(--bauhaus-blue);
+      border: 2.5px solid var(--ink);
+    }
+
+    .shape-triangle {
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-bottom: 24px solid var(--urban-teal);
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-block;
+      padding: 6px 10px;
+      transform: rotate(-1deg);
+    }
+
+    .dedica-quote {
+      background: #FFFFFF;
+      border: var(--border);
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* BUTTONS TOUCH-FRIENDLY (>= 48px) */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: var(--bauhaus-blue);
+      color: #FFFFFF;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px var(--ink);
+    }
+
+    .btn.red { background: var(--bauhaus-red); }
+    .btn.yellow { background: var(--bauhaus-yellow); color: var(--ink); }
+    .btn.teal { background: var(--urban-teal); color: var(--ink); }
+    .btn.dark { background: var(--ink); color: #FFFFFF; }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* AUDIO PLAYER & LYRICS */
+    .audio-wrapper {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 14px;
+      border: var(--border);
+      margin-bottom: 14px;
+    }
+
+    audio {
+      width: 100%;
+      height: 44px;
+      margin-top: 8px;
+    }
+
+    .lyrics-box {
+      background: #FAFAFA;
+      border: 2px dashed var(--ink);
+      padding: 14px;
+      max-height: 320px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.95rem;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    /* GALLERY 4 PHOTOS */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: #FFFFFF;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #EAE5D9;
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* QUIZ STYLES */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #E0DDD5;
+      border: 2px solid var(--ink);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--bauhaus-red);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .option-btn.correct {
+      background: #2ECC71 !important;
+      color: var(--ink) !important;
+    }
+
+    .option-btn.wrong {
+      background: var(--bauhaus-red) !important;
+      color: #FFFFFF !important;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 12px;
+      border: var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--bauhaus-yellow);
+      display: none;
+    }
+
+    /* MEMORY GAME 4x4 */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      background: var(--bauhaus-blue);
+      border: var(--border);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s, background 0.15s;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .mem-card span.mem-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    .mem-card.flipped {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .mem-card.matched {
+      background: var(--urban-teal);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* BOUTIQUE RPG */
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 2px solid var(--ink);
+      background: #FAFAFA;
+      margin-bottom: 10px;
+    }
+
+    .shop-item-info h4 {
+      font-size: 0.98rem;
+      font-weight: 900;
+    }
+
+    .shop-item-info p {
+      font-size: 0.85rem;
+      color: #333;
+    }
+
+    .btn-buy {
+      min-width: 96px;
+      min-height: 44px;
+      padding: 8px 10px;
+      background: var(--bauhaus-yellow);
+      border: 2px solid var(--ink);
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-buy:disabled {
+      background: #CCCCCC;
+      color: #666666;
+      cursor: not-allowed;
+    }
+
+    /* BOTTOM TAB BAR IPHONE */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--ink);
+      border-top: 3px solid var(--bauhaus-red);
+      padding: 6px 6px calc(var(--safe-bottom) + 4px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      color: #CCCCCC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      gap: 3px;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 1.25rem;
+    }
+
+    .nav-btn.active {
+      background: var(--bauhaus-yellow);
+      color: var(--ink);
+      border-color: #FFFFFF;
+    }
+
+    /* FOOTER FIRMA */
+    .footer-sign {
+      text-align: center;
+      padding: 16px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-top: 2px dashed var(--ink);
+      margin-top: 16px;
+      color: #222;
+    }
+
+    /* TOAST NOTIFY */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 74px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bauhaus-yellow);
+      border: 2px solid var(--bauhaus-yellow);
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      z-index: 2000;
+      display: none;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA GESTIONALE RPG FISSA IN ALTO -->
+  <header class="hud-bar">
+    <div class="hud-row">
+      <div class="hud-stat gloire">👑 <span id="statGloire">100</span></div>
+      <div class="hud-stat javel">
+        🧴 <span id="statJavel">50</span>L
+        <button class="btn-mini" onclick="refillJavel()" title="Recharger la Javel">+10</button>
+      </div>
+      <div class="hud-stat leo">🦴 <span id="statCroquettes">15</span></div>
+    </div>
+    <div class="hud-row">
+      <div class="rank-badge" id="rankTitle">🎖️ Rang : Citoyenne d'Ajaccio</div>
+      <div style="font-size: 0.72rem; color: #FFF; font-weight: 700;">SANDRA EDITION</div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+
+    <!-- ==================== SEZIONE 1: ACCUEIL & DEDICA ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-box">
+        <div class="bauhaus-shapes">
+          <div class="shape-circle"></div>
+          <div class="shape-square"></div>
+          <div class="shape-triangle"></div>
+          <span class="tag red">Édition Spéciale</span>
+        </div>
+        <h1 class="hero-title">Joyeux Anniversaire Sandra !</h1>
+        <div class="dedica-quote">
+          « Ta pineco chérie te souhaite un très joyeux anniversaire ! Ti voglio tanto bene ma Sandra ! Je te souhaite de bien profiter de la vie et de garder toujours ton espoir. Je serai toujours à tes cotés &lt;3 ! »
+        </div>
+      </div>
+
+      <!-- GESTIONALE IN-GAME: BOUTIQUE & MISSIONI -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🕹️ Quartier Général</h2>
+          <span class="tag teal">Gestion In-Game</span>
+        </div>
+        <p style="font-size: 0.95rem; margin-bottom: 12px;">
+          Gère ton stock de <strong>Javel</strong>, nourris <strong>Léo</strong> et accumule de la <strong>Gloire Impériale</strong> dans les défis pour devenir <em>Impératrice de Corse</em> !
+        </p>
+
+        <div class="shop-item">
+          <div class="shop-item-info">
+            <h4>🦴 Friandise Royale pour Léo</h4>
+            <p>Coût : 5 Croquettes → +25 Gloire Impériale</p>
+          </div>
+          <button class="btn-buy" onclick="buyItem('leo')">Nourrir</button>
+        </div>
+
+        <div class="shop-item">
+          <div class="shop-item-info">
+            <h4>🧴 Désinfection Impériale</h4>
+            <p>Coût : 20L Javel → +40 Gloire Impériale</p>
+          </div>
+          <button class="btn-buy" onclick="buyItem('javel')">Nettoyer</button>
+        </div>
+
+        <div class="shop-item">
+          <div class="shop-item-info">
+            <h4>👑 Bicorne de Napoléon</h4>
+            <p>Coût : 150 Gloire → Débloque le rang suprême</p>
+          </div>
+          <button class="btn-buy" onclick="buyItem('crown')">Acheter</button>
+        </div>
+      </div>
+
+      <!-- ACCESSI RAPIDI -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚀 Missions du Jour</h2>
+          <span class="tag blue">4 Défis</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn red" onclick="switchView('media')">🎵 Écouter la Chanson & Photos</button>
+          <button class="btn blue" onclick="switchView('napoleon')">🦅 Quiz Difficile Napoléon (20 Q.)</button>
+          <button class="btn yellow" onclick="switchView('corse')">🏝️ Quiz Île de Beauté — Corse (15 Q.)</button>
+          <button class="btn teal" onclick="switchView('memory')">🎂 Memory Visuel Anniversaire</button>
+          <button class="btn dark" onclick="downloadSouvenir()">📥 Télécharger le Livret Complet (.txt)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 2: CHANSON & GALERIE ==================== -->
+    <section id="view-media" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎶 Bon Anniversaire Pineco !</h2>
+          <span class="tag red">Audio MP3</span>
+        </div>
+
+        <div class="audio-wrapper">
+          <div style="font-weight: 900; font-size: 0.95rem; color: var(--bauhaus-yellow);">
+            🎧 Hymne Officiel de Sandra (par MG)
+          </div>
+          <audio id="birthdayAudio" controls preload="metadata" playsinline>
+            <source src="canzone.mp3" type="audio/mpeg">
+            Votre navigateur ne supporte pas la lecture audio.
+          </audio>
+          <button class="btn yellow" style="margin-top: 10px; min-height: 44px; font-size: 0.88rem;" onclick="playSynthMelody()">
+            🎹 Mélodie Festif Synthétiseur (Bonus)
+          </button>
+        </div>
+
+        <h3 style="font-size: 1rem; font-weight: 900; margin-bottom: 8px; text-transform: uppercase;">📜 Paroles de la Chanson</h3>
+        <div class="lyrics-box">Oh là là, ma Pineco Sandra
+Aujourd'hui c'est ton anniversaire
+Range la javel, lâche le chien
+MG t'a préparé un petit refrain !
+
+Elle est née sur son Île de Beauté
+La Corse, elle ne peut pas l'oublier
+Le soleil, la mer et les montagnes
+C'est son paradis, sa douce campagne.
+
+Mais il y a un homme dans son cœur
+Qui lui fait battre le cœur à toute heure
+Napoléon, son grand Empereur
+Son petit fantasme, son grand bonheur !
+Elle a épousé un flic, quelle histoire
+Mais elle rêve d'un autre dans le noir :
+« Si j'avais su, mon Dieu, quel destin
+J'aurais choisi Napoléon Bonaparte enfin ! »
+
+Oh Sandra, Sandra, ma Pineco d'amour
+Avec toi c'est la fête tous les jours, les jours !
+Entre Napoléon, Léo et où est la javel
+Ta vie ma chérie c'est un vrai carrousel !
+Oh Sandra, Sandra, joyeux anniversaire
+T'es la meilleure prof de tout l'univers
+Et MG te le chante et elle le pense vraiment
+Je t'adore ma Pineco infiniment !
+
+Il y a Léo, son chien adoré
+Son petit trésor, son bébé gâté
+Elle le promène avec passion
+Mais toujours la même occupation :
+Un p'tit caca sur le trottoir
+Sandra sort son sac, quel désespoir
+Et quand Monsieur veut faire pipi
+C'est encore Sandra qui le suit !
+
+« Ça sent le caca ! » crie Sandra chez elle
+Mais dans sa main, toujours de la javel
+Elle frotte, elle lave, elle désinfecte
+Chaque petit recoin, elle inspecte !
+Même Napoléon, s'il revenait
+Devrait enlever ses bottes à l'entrée :
+« Mon Empereur, avant de m'embrasser
+Va te laver les mains et te désinfecter ! »
+
+Mais derrière toutes ces plaisanteries
+Il y a une femme qui illumine ma vie
+Une prof de français exceptionnelle
+Passionnée, généreuse et tellement belle
+MG a tant appris à tes côtés
+Tu lui as tellement donné, partagé
+Tu es la meilleure et je t'aime ma sœur !
+
+Joyeux anniversaire ma Pineco !
+Bisous à Léo, bisous à Napoléon…
+Et surtout… PAS CETTE BOUTEILLE DE JAVEL !</div>
+      </div>
+
+      <!-- GALLERIA 4 IMMAGINI -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📸 Galerie Souvenirs</h2>
+          <span class="tag blue">4 Photos</span>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="img1.jpg" alt="Le chien écrivain — Employee of the Month" loading="lazy"
+                   onerror="this.parentElement.innerHTML='<div style=\'padding:16px;text-align:center;font-weight:900;\'>🐕‍🦺 Illustrazione 1 (img1.jpg)<br><small>Le Chien Écrivain à la machine</small></div>'">
+            </div>
+            <div class="photo-caption">
+              <span>1. Le Secrétaire de la Chanson</span>
+              <span class="tag">Bonus +10</span>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="img2.jpg" alt="Champion de la chanson à Paris" loading="lazy"
+                   onerror="this.parentElement.innerHTML='<div style=\'padding:16px;text-align:center;font-weight:900;\'>🪗 Illustrazione 2 (img2.jpg)<br><small>Champion de la Chanson à Paris</small></div>'">
+            </div>
+            <div class="photo-caption">
+              <span>2. Champion de la Chanson (Paris)</span>
+              <span class="tag red">France</span>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="img3.jpg" alt="Léo fait la sieste" loading="lazy"
+                   onerror="this.parentElement.innerHTML='<div style=\'padding:16px;text-align:center;font-weight:900;\'>🐶 Foto 3 (img3.jpg)<br><small>Léo le bébé gâté</small></div>'">
+            </div>
+            <div class="photo-caption">
+              <span>3. Léo en pleine sieste royale</span>
+              <span class="tag teal">Léo</span>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="img4.jpg" alt="Le petit chat curieux" loading="lazy"
+                   onerror="this.parentElement.innerHTML='<div style=\'padding:16px;text-align:center;font-weight:900;\'>🐱 Foto 4 (img4.jpg)<br><small>Le petit chat au panier</small></div>'">
+            </div>
+            <div class="photo-caption">
+              <span>4. Petit compagnon au panier</span>
+              <span class="tag yellow">Mignon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 3: QUIZ NAPOLÉON (20 DOMANDE) ==================== -->
+    <section id="view-napoleon" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🦅 Défi Napoléon (Difficile)</h2>
+          <span class="tag red" id="napCounter">1 / 20</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="napProgress"></div>
+        </div>
+        <div id="napQuizBody"></div>
+        <div id="napFeedback" class="feedback-banner"></div>
+        <button id="napNextBtn" class="btn blue" style="margin-top: 14px; display: none;" onclick="nextNapQuestion()">
+          Question Suivante ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 4: QUIZ CORSE (15 DOMANDE) ==================== -->
+    <section id="view-corse" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏝️ Quiz Île de Beauté</h2>
+          <span class="tag blue" id="corseCounter">1 / 15</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="corseProgress" style="background: var(--bauhaus-blue);"></div>
+        </div>
+        <div id="corseQuizBody"></div>
+        <div id="corseFeedback" class="feedback-banner"></div>
+        <button id="corseNextBtn" class="btn teal" style="margin-top: 14px; display: none;" onclick="nextCorseQuestion()">
+          Question Suivante ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 5: MEMORY VISIVO ==================== -->
+    <section id="view-memory" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎂 Memory Anniversaire</h2>
+          <span class="tag teal" id="memStats">Paires : 0 / 8</span>
+        </div>
+        <p style="font-size: 0.92rem; margin-bottom: 8px;">
+          Retrouve les 8 paires de l'univers de Sandra ! Chaque paire trouvée rapporte <strong>+15 Gloire</strong> et <strong>+2 Croquettes</strong>.
+        </p>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <button class="btn yellow" onclick="initMemory()">🔄 Mélanger les Cartes</button>
+      </div>
+    </section>
+
+    <footer class="footer-sign">
+      Created and authored by prof. Maria Grazia Bianco (Mary Grace White)<br>
+      Pour ma sœur de cœur Sandra — Décembre 2026
+    </footer>
+  </main>
+
+  <!-- BARRA DI NAVIGAZIONE INFERIORE PER IPHONE -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="home" onclick="switchView('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Accueil</span>
+    </button>
+    <button class="nav-btn" data-target="media" onclick="switchView('media')">
+      <span class="nav-icon">🎵</span>
+      <span>Chanson</span>
+    </button>
+    <button class="nav-btn" data-target="napoleon" onclick="switchView('napoleon')">
+      <span class="nav-icon">🦅</span>
+      <span>Napoléon</span>
+    </button>
+    <button class="nav-btn" data-target="corse" onclick="switchView('corse')">
+      <span class="nav-icon">🏝️</span>
+      <span>Corse</span>
+    </button>
+    <button class="nav-btn" data-target="memory" onclick="switchView('memory')">
+      <span class="nav-icon">🎂</span>
+      <span>Memory</span>
+    </button>
+  </nav>
+
+  <script>
+    /* ==================== STATO GESTIONALE RPG ==================== */
+    const gameState = {
+      gloire: 100,
+      javel: 50,
+      croquettes: 15,
+      crownBought: false
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    }
+
+    function updateHUD() {
+      document.getElementById('statGloire').textContent = gameState.gloire;
+      document.getElementById('statJavel').textContent = gameState.javel;
+      document.getElementById('statCroquettes').textContent = gameState.croquettes;
+
+      let rank = "Citoyenne d'Ajaccio";
+      if (gameState.crownBought || gameState.gloire >= 450) {
+        rank = "Impératrice de Corse & Reine de la Javel 👑";
+      } else if (gameState.gloire >= 300) {
+        rank = "Maréchale d'Empire & Déesse du FLE";
+      } else if (gameState.gloire >= 180) {
+        rank = "Commandante de la Garde Impériale";
+      }
+      document.getElementById('rankTitle').textContent = "🎖️ " + rank;
+    }
+
+    function refillJavel() {
+      gameState.javel += 10;
+      updateHUD();
+      showToast("🧴 +10L de Javel ajoutés au stock !");
+    }
+
+    function buyItem(type) {
+      if (type === 'leo') {
+        if (gameState.croquettes >= 5) {
+          gameState.croquettes -= 5;
+          gameState.gloire += 25;
+          showToast("🐶 Léo est ravi ! +25 Gloire Impériale");
+        } else {
+          showToast("❌ Pas assez de croquettes ! Joue au Memory.");
+        }
+      } else if (type === 'javel') {
+        if (gameState.javel >= 20) {
+          gameState.javel -= 20;
+          gameState.gloire += 40;
+          showToast("✨ Tout brille ! +40 Gloire Impériale");
+        } else {
+          showToast("❌ Stock de Javel insuffisant !");
+        }
+      } else if (type === 'crown') {
+        if (gameState.crownBought) {
+          showToast("👑 Tu portes déjà le Bicorne Impérial !");
+          return;
+        }
+        if (gameState.gloire >= 150) {
+          gameState.gloire -= 150;
+          gameState.crownBought = true;
+          showToast("👑 Bicorne débloqué ! Rang Suprême atteint !");
+        } else {
+          showToast("❌ Il te faut 150 points de Gloire !");
+        }
+      }
+      updateHUD();
+    }
+
+    /* ==================== NAVIGAZIONE SPA ==================== */
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.target === viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==================== SINTETIZZATORE MELODIA BONUS ==================== */
+    function playSynthMelody() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [
+          { f: 261.63, d: 0.25 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.5 },
+          { f: 261.63, d: 0.5 },  { f: 349.23, d: 0.5 },  { f: 329.63, d: 0.9 },
+          { f: 261.63, d: 0.25 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.5 },
+          { f: 261.63, d: 0.5 },  { f: 392.00, d: 0.5 },  { f: 349.23, d: 0.9 }
+        ];
+        let time = ctx.currentTime + 0.05;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, time);
+          gain.gain.setValueAtTime(0.18, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + n.d);
+          time += n.d + 0.04;
+        });
+        showToast("🎹 Joyeux Anniversaire au synthé !");
+      } catch (e) {
+        showToast("Active le son sur ton iPhone !");
+      }
+    }
+
+    /* ==================== QUIZ 1: NAPOLÉON DIFFICILE (20 DOMANDE) ==================== */
+    const napoleonQuestions = [
+      {
+        q: "1. Quelle était la graphie italienne d'origine du nom de famille de Napoléon à sa naissance à Ajaccio en 1769 ?",
+        opts: ["Buonaparte", "Bonaparti", "Buonoparte", "Malaparte"],
+        ans: 0,
+        exp: "Né Napoleone Buonaparte le 15 août 1769, il francise son nom en Bonaparte en 1796."
+      },
+      {
+        q: "2. Dans quelle école militaire royale Napoléon a-t-il étudié de 1779 à 1784 avant l'École militaire de Paris ?",
+        opts: ["Saint-Cyr", "Brienne-le-Château", "La Flèche", "Saumur"],
+        ans: 1,
+        exp: "Il passa cinq ans à l'école royale militaire de Brienne-le-Château en Champagne."
+      },
+      {
+        q: "3. Quelle arme militaire Napoléon a-t-il choisie à sa sortie de l'École militaire de Paris en 1785 ?",
+        opts: ["La cavalerie lourde", "L'artillerie", "Le génie maritime", "L'infanterie de ligne"],
+        ans: 1,
+        exp: "Il intègre le régiment de La Fère-Artillerie comme lieutenant en second à Valence."
+      },
+      {
+        q: "4. Quel siège de 1793 a révélé le génie tactique du jeune capitaine Bonaparte ?",
+        opts: ["Le siège de Toulon", "Le siège de Mantoue", "Le siège d'Acre", "Le siège de Gênes"],
+        ans: 0,
+        exp: "Sa prise du fort de l'Aiguillette permit de chasser la flotte anglo-espagnole de Toulon."
+      },
+      {
+        q: "5. Quel célèbre décret de 1806 instaurait le Blocus continental contre le Royaume-Uni ?",
+        opts: ["Le décret de Tilsit", "Le décret de Berlin", "Le décret de Milan", "Le décret de Schönbrunn"],
+        ans: 1,
+        exp: "Signé le 21 novembre 1806 à Berlin, il interdisait tout commerce avec les îles Britanniques."
+      },
+      {
+        q: "6. Quel maréchal d'Empire commandait le IIIe corps d'armée lors de la victoire décisive d'Auerstaedt en 1806 ?",
+        opts: ["Louis-Nicolas Davout", "Michel Ney", "Joachim Murat", "Jean Lannes"],
+        ans: 0,
+        exp: "Davout, surnommé le « Maréchal de fer », battit l'armée prussienne à un contre deux à Auerstaedt."
+      },
+      {
+        q: "7. Quel traité de juillet 1807 fut signé sur un radeau au milieu du fleuve Niémen avec le tsar Alexandre Ier ?",
+        opts: ["Traité de Presbourg", "Traité de Lunéville", "Traité de Tilsit", "Traité de Campo-Formio"],
+        ans: 2,
+        exp: "Les traités de Tilsit scellèrent l'alliance franco-russe sur un pavillon flottant sur le Niémen."
+      },
+      {
+        q: "8. Quelle était la principale cause de l'échec stratégique de la campagne de Russie en 1812 ?",
+        opts: ["La politique de la terre brûlée et l'hiver précoce", "Une défaite navale en mer Baltique", "La trahison immédiate de la Garde impériale", "L'intervention américaine"],
+        ans: 0,
+        exp: "L'incendie de Moscou, l'allongement des lignes logistiques et le gel décimèrent la Grande Armée."
+      },
+      {
+        q: "9. Quelle bataille d'octobre 1813 est surnommée la « Bataille des Nations » ?",
+        opts: ["Wagram", "Leipzig", "Friedland", "Eylau"],
+        ans: 1,
+        exp: "À Leipzig, la Sixième Coalition réunit plus de 500 000 soldats de plusieurs nations contre Napoléon."
+      },
+      {
+        q: "10. Quel titre souverain Napoléon conserva-t-il officiellement lors de son premier exil en 1814 ?",
+        opts: ["Duc de Parme", "Prince et souverain de l'île d'Elbe", "Roi d'Étrurie", "Gouverneur de Corse"],
+        ans: 1,
+        exp: "Le traité de Fontainebleau lui accorda la pleine souveraineté sur l'île d'Elbe."
+      },
+      {
+        q: "11. Sur quelle plage du golfe Juan Napoléon débarqua-t-il le 1er mars 1815 pour entamer les Cent-Jours ?",
+        opts: ["Vallauris", "Cannes", "Fréjus", "Antibes"],
+        ans: 0,
+        exp: "Il débarqua à Golfe-Juan (commune de Vallauris) avec environ mille hommes."
+      },
+      {
+        q: "12. Quel général prussien arriva sur le flanc droit à Waterloo le 18 juin 1815, scellant la défaite française ?",
+        opts: ["Gebhard von Blücher", "Carl von Clausewitz", "August von Gneisenau", "Karl von Schwarzenberg"],
+        ans: 0,
+        exp: "L'arrivée de l'armée prussienne de Blücher à Plancenoit renversa le cours de la bataille."
+      },
+      {
+        q: "13. Quel était le nom du cheval gris favori que Napoléon montait à Austerlitz et à Waterloo ?",
+        opts: ["Marengo", "Vizir", "Bucéphale", "Jaffa"],
+        ans: 0,
+        exp: "Marengo était un étalon arabe gris capturé en Égypte en 1799."
+      },
+      {
+        q: "14. Quel titre portait le fils légitime de Napoléon Ier et de Marie-Louise d'Autriche à sa naissance en 1811 ?",
+        opts: ["Roi de Rome", "Prince de Venise", "Duc de Reichstadt", "Roi d'Italie"],
+        ans: 0,
+        exp: "Napoléon II reçut dès sa naissance le titre de Roi de Rome."
+      },
+      {
+        q: "15. Quel roman de jeunesse Napoléon a-t-il écrit en 1795 ?",
+        opts: ["Clisson et Eugénie", "Le Souper de Beaucaire", "Lettres sur la Corse", "Mémoires de Brienne"],
+        ans: 0,
+        exp: "« Clisson et Eugénie » est une nouvelle romantique inspirée par sa relation avec Désirée Clary."
+      },
+      {
+        q: "16. Quel juriste fut le principal rédacteur du Code civil des Français promulgué en 1804 ?",
+        opts: ["Jean-Étienne-Marie Portalis", "Charles-Maurice de Talleyrand", "Joseph Fouché", "Lazare Carnot"],
+        ans: 0,
+        exp: "Portalis présida la commission chargée de rédiger le Code civil (Code Napoléon)."
+      },
+      {
+        q: "17. Quelle bataille d'Égypte en juillet 1798 vit Napoléon déclarer : « Du haut de ces pyramides, quarante siècles vous contemplent » ?",
+        opts: ["Bataille des Pyramides (Embabad)", "Bataille d'Aboukir", "Bataille d'Héliopolis", "Bataille du Mont-Thabor"],
+        ans: 0,
+        exp: "Cette victoire face aux Mamelouks lui ouvrit les portes du Caire."
+      },
+      {
+        q: "18. Quel médecin britannique fut chargé de surveiller la santé de Napoléon à Sainte-Hélène avant d'être renvoyé par Hudson Lowe ?",
+        opts: ["Barry Edward O'Meara", "Francesco Antommarchi", "Dominique-Jean Larrey", "Jean-Nicolas Corvisart"],
+        ans: 0,
+        exp: "Le chirurgien irlandais Barry O'Meara devint le confident de Napoléon à Longwood."
+      },
+      {
+        q: "19. En quelle année les cendres de Napoléon furent-elles rapatriées aux Invalides à Paris (le « Retour des cendres ») ?",
+        opts: ["1840", "1830", "1848", "1852"],
+        ans: 0,
+        exp: "Sous la monarchie de Juillet (Louis-Philippe), le prince de Joinville ramena sa dépouille en décembre 1840."
+      },
+      {
+        q: "20. Quelle phrase célèbre Napoléon dicta-t-il dans son testament concernant ses dernières volontés ?",
+        opts: [
+          "« Je désire que mes cendres reposent sur les bords de la Seine, au milieu de ce peuple français que j'ai tant aimé. »",
+          "« Je lègue mon épée à la Corse éternelle. »",
+          "« Que l'Europe demeure unie sous le Code civil. »",
+          "« Ajaccio restera toujours mon premier empire. »"
+        ],
+        ans: 0,
+        exp: "Cette phrase est gravée au-dessus de l'entrée de la crypte de son tombeau aux Invalides."
+      }
+    ];
+
+    let napIdx = 0;
+    let napScore = 0;
+    let napAnswered = false;
+
+    function renderNapQuestion() {
+      const box = document.getElementById('napQuizBody');
+      const fb = document.getElementById('napFeedback');
+      const nextBtn = document.getElementById('napNextBtn');
+      fb.style.display = 'none';
+      nextBtn.style.display = 'none';
+      napAnswered = false;
+
+      if (napIdx >= napoleonQuestions.length) {
+        document.getElementById('napCounter').textContent = "Terminé !";
+        document.getElementById('napProgress').style.width = "100%";
+        box.innerHTML = `
+          <div style="text-align:center; padding: 14px 0;">
+            <div style="font-size: 2.5rem;">🦅👑</div>
+            <h3 style="font-size: 1.3rem; font-weight: 900; margin: 8px 0;">Score Impérial : ${napScore} / 20</h3>
+            <p style="margin-bottom: 14px;">${napScore >= 14 ? "Bravo Sandra ! Napoléon serait fier de son Impératrice !" : "Pas mal ma Pineco ! L'Empereur t'attend à Ajaccio pour réviser !"}</p>
+            <button class="btn red" onclick="restartNap()">🔄 Rejouer le Défi Napoléon</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = napoleonQuestions[napIdx];
+      document.getElementById('napCounter').textContent = `${napIdx + 1} / 20`;
+      document.getElementById('napProgress').style.width = `${((napIdx) / 20) * 100}%`;
+
+      let html = `<div class="question-text">${item.q}</div><div class="options-list">`;
+      item.opts.forEach((opt, i) => {
+        html += `<button class="option-btn" id="napOpt${i}" onclick="checkNap(${i})"><span>${String.fromCharCode(65 + i)}.</span> <span>${opt}</span></button>`;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    function checkNap(choice) {
+      if (napAnswered) return;
+      napAnswered = true;
+      const item = napoleonQuestions[napIdx];
+      const fb = document.getElementById('napFeedback');
+      const nextBtn = document.getElementById('napNextBtn');
+
+      if (choice === item.ans) {
+        napScore++;
+        gameState.gloire += 15;
+        document.getElementById('napOpt' + choice).classList.add('correct');
+        fb.innerHTML = `✅ Exact ! (+15 Gloire) — ${item.exp}`;
+      } else {
+        document.getElementById('napOpt' + choice).classList.add('wrong');
+        document.getElementById('napOpt' + item.ans).classList.add('correct');
+        fb.innerHTML = `❌ Dommage ! — ${item.exp}`;
+      }
+      updateHUD();
+      fb.style.display = 'block';
+      nextBtn.style.display = 'flex';
+    }
+
+    function nextNapQuestion() {
+      napIdx++;
+      renderNapQuestion();
+    }
+
+    function restartNap() {
+      napIdx = 0;
+      napScore = 0;
+      renderNapQuestion();
+    }
+
+    /* ==================== QUIZ 2: CORSE (15 DOMANDE) ==================== */
+    const corseQuestions = [
+      {
+        q: "1. Quel est le surnom traditionnel donné à la Corse ?",
+        opts: ["L'Île de Beauté", "L'Île Émeraude", "L'Île Blanche", "L'Île aux Fleurs"],
+        ans: 0,
+        exp: "La Corse est universellement appelée « L'Île de Beauté » (en grec ancien Kalliste)."
+      },
+      {
+        q: "2. Quel est le point culminant de la Corse, s'élevant à 2 706 mètres d'altitude ?",
+        opts: ["Le Monte Cinto", "Le Monte Rotondo", "Le Paglia Orba", "Le Monte d'Oro"],
+        ans: 0,
+        exp: "Le Monte Cinto domine toute l'île avec ses 2 706 mètres."
+      },
+      {
+        q: "3. Qui est considéré comme le « Babbu di a Patria » (Père de la Patrie) de la Corse ?",
+        opts: ["Pascal Paoli", "Sampiero Corso", "Théodore de Neuhoff", "Joseph Bonaparte"],
+        ans: 0,
+        exp: "Pascal Paoli rédigea la Constitution corse de 1755 et fonda l'université de Corte."
+      },
+      {
+        q: "4. Quelle ville de l'intérieur fut la capitale de la Corse indépendante sous Pascal Paoli ?",
+        opts: ["Corte", "Sartène", "Propriano", "Calvi"],
+        ans: 0,
+        exp: "Corte (Corti) abrite aujourd'hui encore la seule université de Corse."
+      },
+      {
+        q: "5. Que représente la « Testa Mora » sur le drapeau corse ?",
+        opts: ["Une tête de Maure de profil avec un bandeau blanc sur le front", "Un aigle impérial doré", "Une tour génoise", "Un mouflon corse"],
+        ans: 0,
+        exp: "Pascal Paoli fit remonter le bandeau sur le front en symbole d'affranchissement."
+      },
+      {
+        q: "6. Quel célèbre sentier de grande randonnée traverse la Corse du nord au sud sur environ 180 km ?",
+        opts: ["Le GR 20", "Le GR 10", "Le GR 34", "Le Mare a Mare"],
+        ans: 0,
+        exp: "Le GR 20 (Fra li Monti) est réputé comme l'un des sentiers les plus exigeants d'Europe."
+      },
+      {
+        q: "7. Quelle ville fortifiée de l'extrême sud de la Corse est perchée sur des falaises de calcaire blanc face à la Sardaigne ?",
+        opts: ["Bonifacio", "Porto-Vecchio", "Bastia", "Saint-Florent"],
+        ans: 0,
+        exp: "Bonifacio surplombe les Bouches de Bonifacio à seulement 12 km de la Sardaigne."
+      },
+      {
+        q: "8. Quelle formation géologique spectaculaire classée à l'UNESCO se situe près de Piana ?",
+        opts: ["Les Calanques de Piana", "Les Aiguilles de Bavella", "Le Désert des Agriates", "Les Îles Lavezzi"],
+        ans: 0,
+        exp: "Les Calanques de Piana offrent des roches de granit rouge sculptées par l'érosion."
+      },
+      {
+        q: "9. Quel fromage corse emblématique est fabriqué à partir de lactosérum de brebis ou de chèvre ?",
+        opts: ["Le Brocciu", "Le Roquefort", "Le Beaufort", "Le Reblochon"],
+        ans: 0,
+        exp: "Le Brocciu bénéficie d'une AOP et entre dans la recette du fiadone et des beignets."
+      },
+      {
+        q: "10. Quelle charcuterie corse renommée est élaborée à partir de filet mignon de porc affiné ?",
+        opts: ["Le Lonzu", "La Coppiette", "Le Jambon de Bayonne", "L'Andouille"],
+        ans: 0,
+        exp: "Avec la Coppa et le Prisuttu, le Lonzu est un fleuron de la gastronomie corse."
+      },
+      {
+        q: "11. Comment s'appelle le chant polyphonique traditionnel corse à trois voix ?",
+        opts: ["La Paghjella", "Le Fado", "Le Maloya", "Le Kan ha diskan"],
+        ans: 0,
+        exp: "La Paghjella est inscrite au patrimoine culturel immatériel de l'UNESCO."
+      },
+      {
+        q: "12. Quel nom porte l'hymne traditionnel de la Corse composé en 1912 ?",
+        opts: ["Dio vi salvi Regina", "Ajaccienne", "Terra Corsa", "Sinfonia Nustrale"],
+        ans: 0,
+        exp: "« Dio vi salvi Regina » fut adopté comme hymne national corse dès 1735."
+      },
+      {
+        q: "13. Quelle république maritime a dominé la Corse pendant plusieurs siècles avant 1768, laissant de nombreuses tours littorales ?",
+        opts: ["La République de Gênes", "La République de Venise", "Le Royaume d'Aragon", "La République de Pise"],
+        ans: 0,
+        exp: "On compte encore près de 90 tours génoises le long du littoral corse."
+      },
+      {
+        q: "14. Quel nom porte le maquis odorant emblématique de la Corse, composé d'arbousiers, myrtes, cistes et immortelles ?",
+        opts: ["Le Maquis corse (A Macchja)", "La Garrigue", "La Pampa", "La Lande"],
+        ans: 0,
+        exp: "Napoléon disait qu'il reconnaîtrait la Corse les yeux fermés rien qu'à l'odeur du maquis."
+      },
+      {
+        q: "15. Quel archipel granitique protégé se trouve entre Bonifacio et la Sardaigne ?",
+        opts: ["Les Îles Lavezzi", "Les Îles Sanguinaires", "Les Îles Finocchiarola", "Les Îles Cerbicale"],
+        ans: 0,
+        exp: "Les Îles Lavezzi constituent une réserve naturelle marine aux eaux cristallines."
+      }
+    ];
+
+    let corseIdx = 0;
+    let corseScore = 0;
+    let corseAnswered = false;
+
+    function renderCorseQuestion() {
+      const box = document.getElementById('corseQuizBody');
+      const fb = document.getElementById('corseFeedback');
+      const nextBtn = document.getElementById('corseNextBtn');
+      fb.style.display = 'none';
+      nextBtn.style.display = 'none';
+      corseAnswered = false;
+
+      if (corseIdx >= corseQuestions.length) {
+        document.getElementById('corseCounter').textContent = "Terminé !";
+        document.getElementById('corseProgress').style.width = "100%";
+        box.innerHTML = `
+          <div style="text-align:center; padding: 14px 0;">
+            <div style="font-size: 2.5rem;">🏝️☀️</div>
+            <h3 style="font-size: 1.3rem; font-weight: 900; margin: 8px 0;">Score Île de Beauté : ${corseScore} / 15</h3>
+            <p style="margin-bottom: 14px;">${corseScore >= 11 ? "Magnifique Sandra ! La Corse coule dans tes veines !" : "Bravo ma Pineco ! Un petit voyage entre Corse et Sardaigne s'impose !"}</p>
+            <button class="btn blue" onclick="restartCorse()">🔄 Rejouer le Quiz Corse</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = corseQuestions[corseIdx];
+      document.getElementById('corseCounter').textContent = `${corseIdx + 1} / 15`;
+      document.getElementById('corseProgress').style.width = `${((corseIdx) / 15) * 100}%`;
+
+      let html = `<div class="question-text">${item.q}</div><div class="options-list">`;
+      item.opts.forEach((opt, i) => {
+        html += `<button class="option-btn" id="corseOpt${i}" onclick="checkCorse(${i})"><span>${String.fromCharCode(65 + i)}.</span> <span>${opt}</span></button>`;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    function checkCorse(choice) {
+      if (corseAnswered) return;
+      corseAnswered = true;
+      const item = corseQuestions[corseIdx];
+      const fb = document.getElementById('corseFeedback');
+      const nextBtn = document.getElementById('corseNextBtn');
+
+      if (choice === item.ans) {
+        corseScore++;
+        gameState.gloire += 15;
+        document.getElementById('corseOpt' + choice).classList.add('correct');
+        fb.innerHTML = `✅ Bravo ! (+15 Gloire) — ${item.exp}`;
+      } else {
+        document.getElementById('corseOpt' + choice).classList.add('wrong');
+        document.getElementById('corseOpt' + item.ans).classList.add('correct');
+        fb.innerHTML = `❌ Oups ! — ${item.exp}`;
+      }
+      updateHUD();
+      fb.style.display = 'block';
+      nextBtn.style.display = 'flex';
+    }
+
+    function nextCorseQuestion() {
+      corseIdx++;
+      renderCorseQuestion();
+    }
+
+    function restartCorse() {
+      corseIdx = 0;
+      corseScore = 0;
+      renderCorseQuestion();
+    }
+
+    /* ==================== MEMORY VISIVO COMPLEANNO (4x4) ==================== */
+    const memorySymbols = [
+      { icon: "🎂", label: "Gâteau" },
+      { icon: "👑", label: "Napoléon" },
+      { icon: "🐶", label: "Léo" },
+      { icon: "🧴", label: "Javel" },
+      { icon: "🏝️", label: "Corse" },
+      { icon: "Accordion", emoji: "🪗", label: "Chanson" },
+      { icon: "🥂", label: "Fête" },
+      { icon: "❤️", label: "Pineco" }
+    ];
+
+    let memCards = [];
+    let flippedIndices = [];
+    let matchedPairs = 0;
+    let lockBoard = false;
+
+    function initMemory() {
+      matchedPairs = 0;
+      flippedIndices = [];
+      lockBoard = false;
+      document.getElementById('memStats').textContent = "Paires : 0 / 8";
+
+      const deck = [...memorySymbols, ...memorySymbols]
+        .map(item => ({
+          icon: item.emoji || item.icon,
+          label: item.label
+        }))
+        .sort(() => Math.random() - 0.5);
+
+      memCards = deck;
+      const grid = document.getElementById('memoryGrid');
+      grid.innerHTML = '';
+
+      deck.forEach((card, idx) => {
+        const el = document.createElement('div');
+        el.className = 'mem-card';
+        el.dataset.index = idx;
+        el.innerHTML = `<span>?</span>`;
+        el.onclick = () => flipMemCard(idx, el);
+        grid.appendChild(el);
+      });
+    }
+
+    function flipMemCard(idx, el) {
+      if (lockBoard) return;
+      if (el.classList.contains('flipped') || el.classList.contains('matched')) return;
+
+      el.classList.add('flipped');
+      el.innerHTML = `<span>${memCards[idx].icon}</span><span class="mem-label">${memCards[idx].label}</span>`;
+      flippedIndices.push({ idx, el });
+
+      if (flippedIndices.length === 2) {
+        lockBoard = true;
+        const [first, second] = flippedIndices;
+
+        if (memCards[first.idx].label === memCards[second.idx].label) {
+          first.el.classList.add('matched');
+          second.el.classList.add('matched');
+          matchedPairs++;
+          gameState.gloire += 15;
+          gameState.croquettes += 2;
+          updateHUD();
+          document.getElementById('memStats').textContent = `Paires : ${matchedPairs} / 8`;
+          flippedIndices = [];
+          lockBoard = false;
+
+          if (matchedPairs === 8) {
+            showToast("🎉 Bravo Sandra ! Memory terminé ! +50 Gloire !");
+            gameState.gloire += 50;
+            updateHUD();
+          } else {
+            showToast("✨ Paire trouvée ! +15 Gloire & +2 Croquettes");
+          }
+        } else {
+          setTimeout(() => {
+            first.el.classList.remove('flipped');
+            second.el.classList.remove('flipped');
+            first.el.innerHTML = `<span>?</span>`;
+            second.el.innerHTML = `<span>?</span>`;
+            flippedIndices = [];
+            lockBoard = false;
+          }, 750);
+        }
+      }
+    }
+
+    /* ==================== DOWNLOAD LIVRET SOUVENIR (.TXT) ==================== */
+    function downloadSouvenir() {
+      let text = "====================================================\n";
+      text += "JOYEUX ANNIVERSAIRE SANDRA — MA PINECO CHÉRIE !\n";
+      text += "====================================================\n\n";
+      text += "DÉDICACE :\n";
+      text += "Ta pineco chérie te souhaite un très joyeux anniversaire ! Ti voglio tanto bene ma Sandra ! Je te souhaite de bien profiter de la vie et de garder toujours ton espoir. Je serai toujours à tes cotés <3 !\n\n";
+      text += "----------------------------------------------------\n";
+      text += "PAROLES DE LA CHANSON : BON ANNIVERSAIRE PINECO !\n";
+      text += "----------------------------------------------------\n";
+      text += document.querySelector('.lyrics-box').innerText + "\n\n";
+      text += "----------------------------------------------------\n";
+      text += "SOLUTIONS QUIZ NAPOLÉON (20 QUESTIONS)\n";
+      text += "----------------------------------------------------\n";
+      napoleonQuestions.forEach(item => {
+        text += `${item.q}\n-> Réponse : ${item.opts[item.ans]} (${item.exp})\n\n`;
+      });
+      text += "----------------------------------------------------\n";
+      text += "SOLUTIONS QUIZ CORSE (15 QUESTIONS)\n";
+      text += "----------------------------------------------------\n";
+      corseQuestions.forEach(item => {
+        text += `${item.q}\n-> Réponse : ${item.opts[item.ans]} (${item.exp})\n\n`;
+      });
+      text += "Created and authored by prof. Maria Grazia Bianco (Mary Grace White)\n";
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Livret_Anniversaire_Sandra_Pineco.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📥 Livret complet téléchargé !");
+    }
+
+    /* ==================== INIZIALIZZAZIONE ==================== */
+    updateHUD();
+    renderNapQuestion();
+    renderCorseQuestion();
+    initMemory();
+  </script>
+</body>
+</html>
